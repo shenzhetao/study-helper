@@ -1,0 +1,65 @@
+app:
+  host: "0.0.0.0"
+  port: 8000
+  debug: false
+  cors_origins:
+    - "http://localhost:5173"
+    - "http://127.0.0.1:5173"
+
+storage:
+  base_dir: "."
+  documents_dir: "knowledge_base/documents"
+  chunks_dir: "knowledge_base/chunks"
+  embeddings_dir: "knowledge_base/embeddings"
+  dictionary_dir: "knowledge_base/dictionary"
+  graph_dir: "knowledge_graph"
+  dialogue_dir: "dialogue_history"
+  feedback_dir: "user_feedback"
+
+document:
+  max_file_size: 20971520  # 20MB
+  supported_formats:
+    - pdf
+    - docx
+    - doc
+    - pptx
+    - ppt
+    - xlsx
+    - md
+    - txt
+    - html
+  chunk_size: 1200
+  chunk_overlap: 100
+
+embedding:
+  model_name: "BAAI/bge-m3"
+  model_type: "huggingface"
+  cache_dir: "./models"
+
+retrieval:
+  top_k: 5
+  score_threshold: 0.3
+
+knowledge_graph:
+  entity_types:
+    - Entity
+    - Concept
+  relation_types:
+    - is-a
+    - part-of
+    - cause-effect
+    - related-to
+    - definition-of
+
+llm:
+  provider: "deepseek"
+  api_base: "https://api.deepseek.com"
+  model: "deepseek-chat"
+  api_key: "YOUR_API_KEY_HERE"
+  temperature: 0.7
+  max_tokens: 2000
+  timeout: 60
+
+dialogue:
+  max_history_turns: 10
+  session_expire_days: 30
